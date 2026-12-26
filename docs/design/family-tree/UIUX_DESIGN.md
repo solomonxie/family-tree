@@ -7,7 +7,7 @@ detail in `uiux/`.
 
 ```
       Launch
-        │ first run → Trees (empty + samples)
+        │ first run → Trees (empty + samples) + privacy sheet
         ▼
   ┌ Trees (home, only root page) ─────────┐
   │ MY TREES … · New tree… ──▶ (alert)   │
@@ -31,6 +31,7 @@ One page app: no tab bar, no settings page. Settings is a flat section at the bo
 |---|---|---|
 | Trees | root page | home; list of all trees; no tab bar |
 | Settings | flat section at the bottom of Trees | owner: one page, no folding |
+| Privacy | sheet, first launch + Settings row | read once, swipe away |
 | Canvas | pushed page, full-bleed | the product; needs the whole screen |
 | Person card | bottom sheet (detent ~35%) | peek without losing canvas position |
 | Person detail | pushed page | full fields, relatives list, notes |

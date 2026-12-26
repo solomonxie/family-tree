@@ -12,6 +12,7 @@ import {
   restoreFromICloudIfFresh,
   scheduleRestorePoint,
 } from '@/backup/backup';
+import { FirstLaunchPrivacyNote } from '@/components/privacy-note';
 import { showToast } from '@/components/toast';
 import { ToastHost } from '@/components/toast';
 import { subscribe } from '@/state/store';
@@ -79,6 +80,7 @@ function Root() {
       <StatusBar barStyle={scheme === 'dark' ? 'light-content' : 'dark-content'} />
       <RootNavigator />
       <ToastHost />
+      <FirstLaunchPrivacyNote />
     </NavigationContainer>
   );
 }

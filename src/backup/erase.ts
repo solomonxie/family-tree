@@ -3,7 +3,7 @@ import * as FS from '@dr.pogodin/react-native-fs';
 import { openStore } from '@/demo/demo';
 import { notifyChanged } from '@/state/store';
 import { closeDb, dbPath } from '@/storage/db';
-import { DB_NAMES, setProfile } from '@/storage/profile';
+import { DB_NAMES, PRIVACY_SEEN, setProfile } from '@/storage/profile';
 import * as repo from '@/storage/repo';
 import { cancelRestorePoint, removeICloudBackup } from './backup';
 
@@ -31,6 +31,7 @@ export async function removeAllData({ icloud }: { icloud: boolean }) {
   openStore();
   // A kept iCloud copy is never pulled back in silently; Import from file still reads it.
   repo.setSetting('restore.checked', '1');
+  repo.setSetting(PRIVACY_SEEN, '1');
   if (!icloud) repo.setSetting('backup.icloud', '0');
   notifyChanged();
 }

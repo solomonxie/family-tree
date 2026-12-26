@@ -12,6 +12,8 @@ export function setProfile(p: Profile) {
   current = p;
 }
 
+export const PRIVACY_SEEN = 'privacy.seen';
+
 export const DB_NAMES = { real: 'family-tree.sqlite', demo: 'family-tree-demo.sqlite' } as const;
 export const dbName = () => DB_NAMES[current];
 

@@ -19,6 +19,12 @@ SETTINGS                                  ⟳ Packing…   ← busy state, heade
 │ House of Windsor source   Public royal ge…  │
 │ Version                              1.0.0  │
 ╰──────────────────────────────────────────╯
+DEMO …
+╭──────────────────────────────────────────╮
+│ Privacy                                     │  ← accent → privacy sheet
+│ Source code                                 │  ← accent → browser
+╰──────────────────────────────────────────╯
+Family Tree is open source.
 ```
 
 Restore action sheet (flat, one row per day):
@@ -42,3 +48,8 @@ notReady      iCloud Drive isn’t ready yet — try again shortly
 ```
 
 Toasts: `Restored 2 trees` · `⚠ Not a Family Tree backup.` · `⚠ This backup is from a newer app version.`
+
+## Privacy sheet
+
+Mock: `../../privacy-welcome.html`. Shown on first launch until dismissed (Got it, swipe, back), and from the Privacy row.
+Not shown first-launch in demo mode or when launched by deep link. iCloud item: iOS only.

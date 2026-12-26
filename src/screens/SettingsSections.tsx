@@ -1,7 +1,7 @@
 import * as FS from '@dr.pogodin/react-native-fs';
 import { errorCodes, isErrorWithCode, keepLocalCopy, pick, types } from '@react-native-documents/picker';
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, AppState, Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Alert, AppState, Platform, Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import {
   exportBackup,
@@ -21,9 +21,11 @@ import { resetDemo, setDemoMode, useDemo } from '@/demo/demo';
 import { readImportFile } from '@/import/importFile';
 import { Row, Section } from '@/components/list';
 import { confirm, showMenu } from '@/components/menu';
+import { openSource, PrivacyNote } from '@/components/privacy-note';
 import { ThemedText } from '@/components/themed-text';
 import { showToast } from '@/components/toast';
 import { useTheme, type Appearance } from '@/hooks/use-theme';
+import { Spacing } from '@/constants/theme';
 import { SAMPLES } from '@/samples/sample';
 import { setSetting, useDataVersion, useSetting, useTrees } from '@/state/store';
 import { dbPath } from '@/storage/db';
@@ -159,8 +161,7 @@ export function SettingsSections() {
         await removeAllData({ icloud });
         showToast(icloud || !cloudFile ? 'All app data removed' : 'All app data removed · iCloud Drive copy kept, daily backup off');
       });
-    const local =
-      'Deletes every tree, person and photo, the change history, settings and the daily copies on this iPhone. This can’t be undone.';
+    const local = `Deletes every tree, person and photo, the change history, settings and the daily copies on this ${Platform.OS === 'ios' ? 'iPhone' : 'phone'}. This can’t be undone.`;
     const elsewhere = 'Files you exported and shared elsewhere aren’t affected.';
     if (status === 'available' && cloudFile) {
       Alert.alert(
@@ -174,9 +175,13 @@ export function SettingsSections() {
       );
       return;
     }
+    const kept =
+      Platform.OS === 'ios'
+        ? 'Any backup already in your iCloud Drive (Files → iCloud Drive → Family Tree) stays there for you to delete. '
+        : '';
     confirm(
       'Remove all app data?',
-      `${local}\n\nAny backup already in your iCloud Drive (Files → iCloud Drive → Family Tree) stays there for you to delete. ${elsewhere}`,
+      `${local}\n\n${kept}${elsewhere}`,
       'Remove',
       () => erase(false),
     );
@@ -269,6 +274,7 @@ export function SettingsSections() {
         <Row label="Version" value={appVersion()} />
       </Section>
       <DemoSection />
+      <AboutSection />
     </>
   );
 }
@@ -305,7 +311,25 @@ function DemoSection() {
   );
 }
 
+function AboutSection() {
+  const theme = useTheme();
+  const [privacy, setPrivacy] = useState(false);
+  return (
+    <>
+      <Section>
+        <Row label="Privacy" labelColor={theme.accent} onPress={() => setPrivacy(true)} />
+        <Row label="Source code" labelColor={theme.accent} onPress={openSource} />
+      </Section>
+      <ThemedText type="caption" themeColor="textSecondary" style={styles.footer}>
+        Family Tree is open source.
+      </ThemedText>
+      <PrivacyNote visible={privacy} onClose={() => setPrivacy(false)} />
+    </>
+  );
+}
+
 const styles = StyleSheet.create({
+  footer: { marginTop: -Spacing.three, paddingHorizontal: Spacing.three },
   segment: { flexDirection: 'row', borderRadius: 9, padding: 2 },
   segmentItem: {
     minWidth: 56,
